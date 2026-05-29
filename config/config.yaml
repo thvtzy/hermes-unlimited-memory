@@ -1,0 +1,41 @@
+# Hermes Unlimited Memory — Optimized Config Template
+# Copy relevant sections into your ~/.hermes/config.yaml
+# or ~/.hermes/profiles/<name>/config.yaml
+
+# ─── MEMORY SETTINGS ─────────────────────────────────────────────────────
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 5000        # default: 2200 — more room for hot facts
+  user_char_limit: 3000          # default: 1375
+  nudge_interval: 3              # default: 10 — more frequent memory nudges
+  flush_min_turns: 2             # default: 6 — write memory sooner
+  provider: ''                   # empty = built-in (hermes-memory MCP handles the rest)
+
+# ─── COMPRESSION (Looser = keep more context) ────────────────────────────
+compression:
+  enabled: true
+  threshold: 0.85                # default: 0.70 — compress only at 85% context full
+  target_ratio: 0.65             # default: 0.50 — keep 65% after compression
+  protect_last_n: 30             # default: 20 — always keep last 30 messages
+  protect_first_n: 5             # default: 3 — always keep first 5 messages
+  hygiene_hard_message_limit: 600 # default: 400
+  abort_on_summary_failure: false # default: true — don't crash if compression fails
+
+# ─── MCP SERVERS ─────────────────────────────────────────────────────────
+# After running: hermes mcp add hermes-memory --command "$(which hermes-memory)"
+# This section is auto-managed. Example:
+# mcp:
+#   servers:
+#     hermes-memory:
+#       command: /path/to/hermes-memory
+#       enabled: true
+#       tools:
+#         memory_write: true
+#         memory_search: true
+#         memory_tick: true
+#         memory_status: true
+#         memory_reflect: true
+#         memory_export: true
+#         memory_optimize: true
+#         memory_purge: true

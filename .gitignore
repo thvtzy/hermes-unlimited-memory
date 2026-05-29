@@ -1,0 +1,10 @@
+# hermes-memory.db
+memory.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.env
+.venv/
+backups/
+*.gz
